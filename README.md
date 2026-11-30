@@ -21,8 +21,8 @@ Project aplikasi mobile berbasis Flutter (`latihan_flutter_9`) yang menggabungka
     <td align="center"><b>3. Tampilan Notifikasi</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/ss3.jpeg" width="260" alt="Dashboard Pengirim Notifikasi PHP"></td>
-    <td align="center"><img src="screenshots/ss1.jpeg" width="260" alt="Profil Pengguna dan Notifikasi Masuk"></td>
-    <td align="center"><img src="screenshots/ss2.jpeg" width="260" alt="Tampilan notifikasi"></td>
+    <td align="center"><img src="screenshot/ss3.jpeg" width="260" alt="Dashboard Pengirim Notifikasi PHP"></td>
+    <td align="center"><img src="screenshot/ss1.jpeg" width="260" alt="Profil Pengguna dan Notifikasi Masuk"></td>
+    <td align="center"><img src="screenshot/ss2.jpeg" width="260" alt="Tampilan notifikasi"></td>
   </tr>
 </table>
