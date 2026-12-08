@@ -126,4 +126,6 @@ class NotificationService {
       WidgetsBinding.instance.addPostFrameCallback((_) => push());
     }
   }
+
+  static Future getToken() async {}
 }
