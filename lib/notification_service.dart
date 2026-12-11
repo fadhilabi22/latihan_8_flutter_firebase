@@ -30,6 +30,8 @@ class NotificationService {
     importance: Importance.max,
   );
 
+  static var onForegroundMessage;
+
   static Future<void> init() async {
     final settings = await _messaging.requestPermission(
       alert: true,
