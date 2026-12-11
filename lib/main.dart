@@ -5,6 +5,7 @@ import 'package:latihan_flutter_9/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:latihan_flutter_9/notification_service.dart';
 import 'package:latihan_flutter_9/screens/dashboard_screen.dart';
+import 'package:latihan_flutter_9/widgets/auth_wrapper.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
