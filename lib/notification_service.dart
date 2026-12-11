@@ -30,6 +30,7 @@ class NotificationService {
     importance: Importance.max,
   );
 
+  // ignore: prefer_typing_uninitialized_variables
   static var onForegroundMessage;
 
   static Future<void> init() async {

@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:latihan_flutter_9/screens/dashboard_screen.dart';
 import 'package:latihan_flutter_9/screens/login_screen.dart';
 
 class AuthWrapper extends StatelessWidget {
@@ -16,8 +17,13 @@ class AuthWrapper extends StatelessWidget {
           );
         }
         if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
+
         return const LoginScreen();
       },
     );
