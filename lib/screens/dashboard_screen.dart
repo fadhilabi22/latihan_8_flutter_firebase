@@ -27,7 +27,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   late Future<UserProfile> _profileFuture;
   int _unread = 0;
-  StreamSubscription? _messageSub;
+  StreamSubscription<dynamic>? _messageSub;
 
   @override
   void initState() {
@@ -69,7 +69,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  void _retry() => setState(() => _profileFuture = _syncWithBackend());
+  // PENTING: isi setState tidak boleh mengembalikan Future,
+  // jadi pakai kurung kurawal (bukan =>).
+  void _retry() {
+    setState(() {
+      _profileFuture = _syncWithBackend();
+    });
+  }
 
   Future<void> _logout() async {
     // Hapus token dari backend agar HP ini tidak menerima notifikasi user ini lagi
@@ -87,8 +93,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
       context,
       MaterialPageRoute(builder: (_) => ProfileScreen(profile: profile)),
     );
+    if (!mounted) return;
     if (updated != null) {
-      setState(() => _profileFuture = Future.value(updated));
+      setState(() {
+        _profileFuture = Future.value(updated);
+      });
     }
   }
 
@@ -97,6 +106,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       context,
       MaterialPageRoute(builder: (_) => const InboxScreen()),
     );
+    if (!mounted) return;
     _loadUnread();
   }
 
@@ -159,6 +169,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _buildProfile(UserProfile p) {
     final photo = p.photoUrl ?? widget.user.photoURL;
+    final initial =
+        p.displayName.isNotEmpty ? p.displayName[0].toUpperCase() : '?';
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
@@ -167,10 +179,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             radius: 48,
             backgroundImage: photo != null ? NetworkImage(photo) : null,
             child: photo == null
-                ? Text(
-                    p.displayName[0].toUpperCase(),
-                    style: const TextStyle(fontSize: 36),
-                  )
+                ? Text(initial, style: const TextStyle(fontSize: 36))
                 : null,
           ),
         ),

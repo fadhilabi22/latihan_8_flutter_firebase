@@ -22,10 +22,12 @@ class _InboxScreenState extends State<InboxScreen> {
   }
  
   Future<void> _reload() async {
-    final future = ApiService.getNotifications(unreadOnly: _unreadOnly);
-    setState(() => _future = future);
-    await future;
-  }
+  final future = ApiService.getNotifications(unreadOnly: _unreadOnly);
+  setState(() {
+    _future = future;
+  });
+  await future;
+}
  
   Future<void> _markAllRead() async {
     try {
