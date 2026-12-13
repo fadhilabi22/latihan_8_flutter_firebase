@@ -19,10 +19,15 @@ Project aplikasi mobile berbasis Flutter (`latihan_flutter_9`) yang menggabungka
     <td align="center"><b>1. Dashboard Pengirim Notifikasi (PHP)</b></td>
     <td align="center"><b>2. Profil Pengguna & Notifikasi Masuk</b></td>
     <td align="center"><b>3. Tampilan Notifikasi</b></td>
+    <td align="center"><b>4. Setiap user memiliki device</b></td>
+    <td align="center"><b>5. Terlihat user telah membaca</b></td>
   </tr>
   <tr>
     <td align="center"><img src="screenshot/ss3.jpeg" width="260" alt="Dashboard Pengirim Notifikasi PHP"></td>
     <td align="center"><img src="screenshot/ss1.jpeg" width="260" alt="Profil Pengguna dan Notifikasi Masuk"></td>
     <td align="center"><img src="screenshot/ss2.jpeg" width="260" alt="Tampilan notifikasi"></td>
+    <td align="center"><img src="screenshot/ss5.jpeg" width="260" alt="Setiap user memiliki device"></td>
+    <td align="center"><img src="screenshot/ss4.jpeg" width="260" alt="Terlihat user telah membaca"></td>
+    
   </tr>
 </table>
