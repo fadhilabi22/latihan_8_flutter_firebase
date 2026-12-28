@@ -183,7 +183,7 @@ class MessagePage {
     required this.messages,
     required this.deliveredUpTo,
     required this.readUpTo,
-    required this.hasMore,
+    required this.hasMore, ChatUser? peer,
   });
 }
 
