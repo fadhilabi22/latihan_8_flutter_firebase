@@ -1,36 +1,36 @@
 import 'dart:async';
- 
+
 import 'package:flutter/material.dart';
 import 'package:latihan_flutter_9/api/api_service.dart';
 import 'package:latihan_flutter_9/models/chat.dart';
 import 'package:latihan_flutter_9/screens/chat_room_screen.dart';
 import 'package:latihan_flutter_9/widgets/chat_widgets.dart';
- 
+
 /// [Materi 10] Pilih kontak untuk memulai chat → GET /api/me/contacts
 class ContactsScreen extends StatefulWidget {
   const ContactsScreen({super.key});
- 
+
   @override
   State<ContactsScreen> createState() => _ContactsScreenState();
 }
- 
+
 class _ContactsScreenState extends State<ContactsScreen> {
   late Future<List<ChatUser>> _future;
   Timer? _debounce;
   bool _opening = false;
- 
+
   @override
   void initState() {
     super.initState();
     _future = ApiService.getContacts();
   }
- 
+
   @override
   void dispose() {
     _debounce?.cancel();
     super.dispose();
   }
- 
+
   /// Cari setelah user berhenti mengetik 400 ms (tidak request di setiap huruf)
   void _onSearch(String text) {
     _debounce?.cancel();
@@ -38,7 +38,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
       setState(() => _future = ApiService.getContacts(search: text.trim()));
     });
   }
- 
+
   Future<void> _start(ChatUser user) async {
     if (_opening) return;
     setState(() => _opening = true);
@@ -60,18 +60,18 @@ class _ContactsScreenState extends State<ContactsScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _opening = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ChatColors.primary,
-        foregroundColor: Colors.white,
         title: const Text('Pilih kontak'),
-      ),
+      ), // warna dari tema (main.dart)
       body: Column(
         children: [
           Padding(
@@ -105,14 +105,20 @@ class _ContactsScreenState extends State<ContactsScreen> {
                   itemCount: users.length,
                   itemBuilder: (_, i) {
                     final u = users[i];
-                    final info = [u.nim, u.prodi].whereType<String>().join(' • ');
+                    final info = [
+                      u.nim,
+                      u.prodi,
+                    ].whereType<String>().join(' • ');
                     return ListTile(
                       leading: ChatAvatar(name: u.displayName, seed: u.id),
                       title: Text(u.displayName),
                       subtitle: Text(info.isEmpty ? u.email : info),
                       trailing: u.role == 'mahasiswa'
                           ? null
-                          : Chip(label: Text(u.role), visualDensity: VisualDensity.compact),
+                          : Chip(
+                              label: Text(u.role),
+                              visualDensity: VisualDensity.compact,
+                            ),
                       onTap: () => _start(u),
                     );
                   },
