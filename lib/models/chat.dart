@@ -39,6 +39,10 @@ class ChatUser {
       );
  
   String get displayName => name ?? email;
+
+  get isOnline => null;
+
+  get phone => null;
 }
  
 /// Satu pesan.
@@ -185,5 +189,7 @@ class MessagePage {
     required this.readUpTo,
     required this.hasMore, ChatUser? peer,
   });
+
+  get peer => null;
 }
 
