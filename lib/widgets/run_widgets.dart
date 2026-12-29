@@ -237,8 +237,8 @@ class RunMap extends StatelessWidget {
             Marker(point: route.last, width: 24, height: 24, child: const _Dot(color: RunColors.ink)),
         ]),
         // Wajib mencantumkan sumber peta (lisensi OpenStreetMap)
-        SimpleAttributionLayer.singleLink(
-          text: '© OpenStreetMap',
+        SimpleAttributionWidget(
+          source: const Text('© OpenStreetMap'),
           onTap: () => launchUrl(Uri.parse('https://www.openstreetmap.org/copyright')),
         ),
       ],
@@ -418,3 +418,4 @@ class SplitBars extends StatelessWidget {
     );
   }
 }
+
